@@ -23,6 +23,8 @@ import pinataSdkImg from "@/assets/projects/pinata-sdk.jpg";
 import cosmicCowboysImg from "@/assets/projects/cosmic-cowboys.png";
 import ipfsCliImg from "@/assets/projects/ipfs-cli.webp";
 import darkmatterThemeImg from "@/assets/projects/darkmatter-theme.png";
+import gargantuaImg from "@/assets/projects/gargantua.png";
+import gobbleImg from "@/assets/projects/gobble.png";
 
 export type ProjectItem = {
 	title: string;
@@ -33,6 +35,20 @@ export type ProjectItem = {
 };
 
 export const projects: ProjectItem[] = [
+  {
+    title: "Gargantua",
+    description: "Too many web crawlers are naughty and disobey a website's robots.txt file, so I made a trap. Gargantua is a simple server written in ~400 lines of Go that traps a disobedient webcrawler into an eternal maze of slowly dripped gibberish. The real power of this program is in the efficiency. By using Goroutines, we're able to handle tens of thousands of connections at once on a device as small as a raspberry pi.",
+    image: gargantuaImg,
+    link: "https://github.com/stevedylandev/gargantua",
+    tags: ["programming", "self hosting"]
+  },
+  {
+    title: "Gobble",
+    description: "There are many system fetch tools, but this one is mine. I made this as an AI-free exercise in programming. Everything built here was done by hand and researched from doc pages. It's also customized to my machine, so it likely won't work for most other devlopers out of the box. However, that is the fun: my challenge for others is to clone it, read the code, debug, and sovle it for their specific hardware wihtout AI. We need to remember how to think, and we also need to have fun with programming again.",
+    image: gobbleImg,
+    link: "https://github.com/stevedylandev/gobble",
+    tags: ["programming" , "developer tools", "clu"]
+  },
   {
     title: "Darkmatter Theme",
     description: "After personally curating this theme for a few years and multiple people asking about it when seeing screenshots, I decided it was time to formalize it. Darkmatter theme is a predecessor to Dark Metal Bathory, and it always reminds me of the blackness of space with the occasional warmth from the stars. This website contains the palette, ports, and links to the GitHub org where it will spread in the future.",
