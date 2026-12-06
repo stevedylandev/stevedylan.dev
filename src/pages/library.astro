@@ -10,7 +10,7 @@ type Book = {
 	authors: string;
 	cover_url: string | null;
 	notes: string | null;
-	status: "read" | "reading" | "want";
+	status: "read" | "reading" | "shelf" | "wishlist";
 };
 
 const meta = {
@@ -35,12 +35,14 @@ try {
 
 const reading = books.filter((b) => b.status === "reading");
 const read = books.filter((b) => b.status === "read");
-const want = books.filter((b) => b.status === "want");
+const shelf = books.filter((b) => b.status === "shelf");
+const wishlist = books.filter((b) => b.status === "wishlist");
 
 const sections: { label: string; items: Book[] }[] = [
 	{ label: "Reading", items: reading },
 	{ label: "Read", items: read },
-	{ label: "Want to Read", items: want },
+  { label: "On the Shelf", items: shelf },
+	{ label: "Wishlist", items: wishlist },
 ];
 ---
 
@@ -54,12 +56,12 @@ const sections: { label: string; items: Book[] }[] = [
 		) : (
 			<div class="flex flex-col w-full gap-8">
 				{sections.filter((s) => s.items.length > 0).map((section) => (
-					<div class="flex flex-col w-full">
-						<h2 class="text-sm font-semibold uppercase tracking-widest opacity-70 mb-2">{section.label}</h2>
+					<details open class="flex flex-col w-full">
+            <summary class="text-sm font-semibold uppercase tracking-widest opacity-70 mb-2">{section.label}</summary>
 						{section.items.map((book) => (
 							<BookCard book={book} />
 						))}
-					</div>
+					</details>
 				))}
 			</div>
 		)}
