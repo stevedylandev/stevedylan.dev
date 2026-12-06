@@ -2,19 +2,25 @@ A non-comprehensive list of things I'm currently using.
 
 ## Hardware/Gear
 
+### Thinkpad T14 Gen 5
+
+![thinkpad t14 gen 5](../../assets/edc-images/thinkpad.jpg)
+
+After using MacBooks for years, I've finally switched to Linux full time. It's been a long time coming, and part of that journey is documented in [this post](/post/ad-libertatum-pedantem). I've owned a Thinkpad before and I was excited to jump back into the ecosystem. Picked up this T14 Gen 5 with 1TB SSD, 32GB of ram, and a AMD Ryzen 5 Pro 8540U processor. Overall I like it. Admittedly it does feel cheaper than an aluminum MacBook, but it's a fraction of the cost. Running Alpine + XFCE and it works like a champ for the dev work I need to do, as well as casual web stuff.
+
 ### Beelink SER8
 
 ![beelink ser8](../../assets/edc-images/beelink-ser8.jpg)
 
-My Beelink SER8 (aka "Benson") that acts like my Linux desktop / home server, and it's an absolute champ. 1TB SSD, 32GB Ram, and since it's running Alpine Linux with XFCE, the energy and CPU footprint is razor thin. Opening up `btop` makes you wonder if it's doing anything at all, but in reality it's running over 12 different apps over the web through Cloudflare tunnels. Ricing my setup and slowly optimizing it has been so much fun, and it honestly make it a great general computing machine.
+My Beelink SER8 (aka "Benson") that acts like my Linux desktop / home server. 1TB SSD, 32GB Ram, also running Alpine Linux with XFCE. Opening up `btop` makes you wonder if it's doing anything at all, but in reality it's running over 12 different apps over the web through Cloudflare tunnels. Thanks to how steady and reliable this machine is, I could probably make due with it alone.
 
 ![alpine linux](../../assets/edc-images/alpine-linux.png)
 
-### Logitech MX Master 3S
+### Keychron M6
 
-![mx master 3s](../../assets/edc-images/mx-master-3s.jpg)
+![keychron m6](../../assets/edc-images/m6-mouse.jpg)
 
-Daily use mouse is the MX Master 3s; can't go wrong.
+I was using a Logitech MX Master 3s, but after it broke I wanted to explore some other options since the software that paired with the MX Master was highly invasive. Went with the Keychron M6 and it's really familiar; no complaints so far!
 
 ### ZSA Voyager
 
