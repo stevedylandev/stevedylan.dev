@@ -56,7 +56,7 @@ export const birds: BirdEntry[] = [
 		"date": "2026-03-08",
 		"location": "Home",
 		"state": "US-TN",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/341016703/medium.jpeg",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/28935620/medium.jpg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Bald_eagle"
 	},
@@ -101,6 +101,16 @@ export const birds: BirdEntry[] = [
 		"wikiUrl": "http://en.wikipedia.org/wiki/Black_vulture"
 	},
 	{
+		"commonName": "Black-and-white Warbler",
+		"scientificName": "Mniotilta varia",
+		"date": "2026-10-05",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/71502776/medium.jpg",
+		"summary": null,
+		"wikiUrl": "http://en.wikipedia.org/wiki/Black-and-white_warbler"
+	},
+	{
 		"commonName": "Black-capped Chickadee",
 		"scientificName": "Poecile atricapillus",
 		"date": "2026-07-04",
@@ -133,12 +143,22 @@ export const birds: BirdEntry[] = [
 	{
 		"commonName": "Blue-gray Gnatcatcher",
 		"scientificName": "Polioptila caerulea",
-		"date": "2026-04-04",
-		"location": "Reflection",
+		"date": "2026-08-22",
+		"location": "Home",
 		"state": "US-TN",
 		"photo": "https://static.inaturalist.org/photos/269328954/medium.jpeg",
 		"summary": null,
 		"wikiUrl": "https://en.wikipedia.org/wiki/Blue-gray_gnatcatcher"
+	},
+	{
+		"commonName": "Broad-winged Hawk",
+		"scientificName": "Buteo platypterus",
+		"date": "2026-09-07",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/112152791/medium.jpg",
+		"summary": null,
+		"wikiUrl": "https://en.wikipedia.org/wiki/Broad-winged_hawk"
 	},
 	{
 		"commonName": "Brown Creeper",
@@ -179,6 +199,16 @@ export const birds: BirdEntry[] = [
 		"photo": "https://static.inaturalist.org/photos/254151643/medium.jpg",
 		"summary": null,
 		"wikiUrl": "https://en.wikipedia.org/wiki/Brown-headed_nuthatch"
+	},
+	{
+		"commonName": "Bushtit",
+		"scientificName": "Psaltriparus minimus",
+		"date": "2026-07-26",
+		"location": "Morris St",
+		"state": "US-OR",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/115550098/medium.jpg",
+		"summary": null,
+		"wikiUrl": "http://en.wikipedia.org/wiki/Long-tailed_tit"
 	},
 	{
 		"commonName": "California Scrub-Jay",
@@ -223,8 +253,8 @@ export const birds: BirdEntry[] = [
 	{
 		"commonName": "Cedar Waxwing",
 		"scientificName": "Bombycilla cedrorum",
-		"date": "2026-01-02",
-		"location": "Reflection",
+		"date": "2026-11-04",
+		"location": "Home",
 		"state": "US-TN",
 		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/450146514/medium.jpeg",
 		"summary": null,
@@ -306,7 +336,7 @@ export const birds: BirdEntry[] = [
 		"date": "2025-11-24",
 		"location": "Grandview",
 		"state": "US-VA",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/541600012/medium.jpg",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/182713821/medium.jpg",
 		"summary": null,
 		"wikiUrl": "https://en.wikipedia.org/wiki/Double-crested_cormorant"
 	},
@@ -326,9 +356,19 @@ export const birds: BirdEntry[] = [
 		"date": "2025-04-14",
 		"location": "Home",
 		"state": "US-TN",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/477069179/medium.jpg",
+		"photo": "https://static.inaturalist.org/photos/249865544/medium.jpg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Eastern_bluebird"
+	},
+	{
+		"commonName": "Eastern Phoebe",
+		"scientificName": "Sayornis phoebe",
+		"date": "2026-10-28",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://static.inaturalist.org/photos/171693341/medium.jpg",
+		"summary": null,
+		"wikiUrl": "http://en.wikipedia.org/wiki/Eastern_phoebe"
 	},
 	{
 		"commonName": "Eastern Towhee",
@@ -346,7 +386,7 @@ export const birds: BirdEntry[] = [
 		"date": "2026-05-26",
 		"location": "Home",
 		"state": "US-TN",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/67966814/medium.jpg",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/10889773/medium.jpeg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Eastern_wood_pewee"
 	},
@@ -361,12 +401,32 @@ export const birds: BirdEntry[] = [
 		"wikiUrl": "http://en.wikipedia.org/wiki/Common_starling"
 	},
 	{
+		"commonName": "Glaucous-winged Gull",
+		"scientificName": "Larus glaucescens",
+		"date": "2026-07-30",
+		"location": "Cape Kiwanda SP",
+		"state": "US-OR",
+		"photo": "https://static.inaturalist.org/photos/441785258/medium.jpeg",
+		"summary": null,
+		"wikiUrl": "http://en.wikipedia.org/wiki/Glaucous-winged_gull"
+	},
+	{
+		"commonName": "Golden-crowned Kinglet",
+		"scientificName": "Regulus satrapa",
+		"date": "2026-10-27",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/59391481/medium.jpg",
+		"summary": null,
+		"wikiUrl": "http://en.wikipedia.org/wiki/Golden-crowned_kinglet"
+	},
+	{
 		"commonName": "Gray Catbird",
 		"scientificName": "Dumetella carolinensis",
 		"date": "2025-10-23",
 		"location": "Home",
 		"state": "US-TN",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/196664043/medium.jpg",
+		"photo": "https://static.inaturalist.org/photos/16329727/medium.jpg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Gray_catbird"
 	},
@@ -472,13 +532,13 @@ export const birds: BirdEntry[] = [
 	},
 	{
 		"commonName": "Pacific Wren",
-		"scientificName": "Troglodytes pacificus",
+		"scientificName": "Nannus pacificus",
 		"date": "2026-07-01",
 		"location": "MacLeay Trail",
 		"state": "US-OR",
-		"photo": "https://static.inaturalist.org/photos/4519499/medium.jpg",
+		"photo": "https://static.inaturalist.org/photos/771452931/medium.jpg",
 		"summary": null,
-		"wikiUrl": "http://en.wikipedia.org/wiki/Pacific_wren"
+		"wikiUrl": "https://en.wikipedia.org/wiki/Pacific_wren"
 	},
 	{
 		"commonName": "Palm Warbler",
@@ -491,6 +551,16 @@ export const birds: BirdEntry[] = [
 		"wikiUrl": "https://en.wikipedia.org/wiki/Palm_warbler"
 	},
 	{
+		"commonName": "Peregrine Falcon",
+		"scientificName": "Falco peregrinus",
+		"date": "2026-07-30",
+		"location": "Cape Kiwanda SP",
+		"state": "US-OR",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/212499566/medium.jpg",
+		"summary": null,
+		"wikiUrl": "http://en.wikipedia.org/wiki/Peregrine_falcon"
+	},
+	{
 		"commonName": "Pileated Woodpecker",
 		"scientificName": "Dryocopus pileatus",
 		"date": "2026-04-24",
@@ -499,6 +569,16 @@ export const birds: BirdEntry[] = [
 		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/168915535/medium.jpg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Pileated_woodpecker"
+	},
+	{
+		"commonName": "Pine Warbler",
+		"scientificName": "Setophaga pinus",
+		"date": "2026-10-18",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/235938/medium.jpg",
+		"summary": null,
+		"wikiUrl": "https://en.wikipedia.org/wiki/Pine_warbler"
 	},
 	{
 		"commonName": "Red-bellied Woodpecker",
@@ -516,7 +596,7 @@ export const birds: BirdEntry[] = [
 		"date": "2026-06-22",
 		"location": "Portland 1",
 		"state": "US-OR",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/19579329/medium.jpeg",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/1153/medium.jpg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Red-breasted_sapsucker"
 	},
@@ -536,7 +616,7 @@ export const birds: BirdEntry[] = [
 		"date": "2026-07-09",
 		"location": "Trillium Lake",
 		"state": "US-OR",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/483225152/medium.jpg",
+		"photo": "https://static.inaturalist.org/photos/19393073/medium.jpg",
 		"summary": null,
 		"wikiUrl": "https://en.wikipedia.org/wiki/Ring-necked_duck"
 	},
@@ -549,6 +629,16 @@ export const birds: BirdEntry[] = [
 		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/203617764/medium.jpg",
 		"summary": null,
 		"wikiUrl": "http://en.wikipedia.org/wiki/Rose-breasted_grosbeak"
+	},
+	{
+		"commonName": "Ruby-crowned Kinglet",
+		"scientificName": "Corthylio calendula",
+		"date": "2026-11-04",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/251475181/medium.jpg",
+		"summary": null,
+		"wikiUrl": "https://en.wikipedia.org/wiki/Ruby-crowned_kinglet"
 	},
 	{
 		"commonName": "Rufous Hummingbird",
@@ -661,12 +751,22 @@ export const birds: BirdEntry[] = [
 		"wikiUrl": "http://en.wikipedia.org/wiki/White-breasted_nuthatch"
 	},
 	{
+		"commonName": "White-eyed Vireo",
+		"scientificName": "Vireo griseus",
+		"date": "2026-09-26",
+		"location": "Home",
+		"state": "US-TN",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/30897328/medium.jpg",
+		"summary": null,
+		"wikiUrl": "https://en.wikipedia.org/wiki/White-eyed_vireo"
+	},
+	{
 		"commonName": "White-throated Sparrow",
 		"scientificName": "Zonotrichia albicollis",
 		"date": "2025-11-19",
 		"location": "Coolidge Park",
 		"state": "US-TN",
-		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/23268661/medium.jpg",
+		"photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/359148504/medium.jpg",
 		"summary": null,
 		"wikiUrl": "https://en.wikipedia.org/wiki/White-throated_sparrow"
 	},
