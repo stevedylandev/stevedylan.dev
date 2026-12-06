@@ -15,15 +15,17 @@ const highlighter = createDarkmatterHighlighter();
 const root = path.dirname(fileURLToPath(import.meta.url));
 const emptyShikiTheme = path.resolve(root, "./scripts/empty-shiki-theme.mjs");
 
-// The Cloudflare adapter's dev server runs on workerd, which ships glibc-only
-// binaries and so can't start on musl/Alpine — it dies during dynamic linking
-// ("Error relocating ...: fcntl64: symbol not found"), and Astro reports only
-// "Dev server process exited before becoming ready." Drop the adapter in dev so
-// Vite serves the SSR routes instead. Trade-off: routes reading Cloudflare
-// bindings via `cloudflare:workers` (/webmentions, /api/webmention) 500 locally.
-// Set ASTRO_CF_ADAPTER=1 to force the real runtime, e.g. inside a glibc container.
 const skipAdapter =
 	process.argv.includes("dev") && process.env.ASTRO_CF_ADAPTER !== "1";
+
+const devOnlyAliases = skipAdapter
+	? [
+			{
+				find: /^cloudflare:workers$/,
+				replacement: path.resolve(root, "./scripts/cloudflare-workers-stub.mjs"),
+			},
+		]
+	: [];
 
 // https://astro.build/config
 export default defineConfig({
@@ -56,6 +58,7 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 		resolve: {
 			alias: [
+				...devOnlyAliases,
 				{ find: /^@shikijs\/themes\/[^/]+$/, replacement: emptyShikiTheme },
 				{ find: /^@shikijs\/themes\/dist\/.+\.mjs$/, replacement: emptyShikiTheme },
 				{ find: "@/components", replacement: path.resolve(root, "./src/components") },
