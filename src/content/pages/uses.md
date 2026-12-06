@@ -6,7 +6,7 @@ A non-comprehensive list of things I'm currently using.
 
 ![thinkpad t14 gen 5](../../assets/edc-images/thinkpad.jpg)
 
-After using MacBooks for years, I've finally switched to Linux full time. It's been a long time coming, and part of that journey is documented in [this post](/post/ad-libertatum-pedantem). I've owned a Thinkpad before and I was excited to jump back into the ecosystem. Picked up this T14 Gen 5 with 1TB SSD, 32GB of ram, and a AMD Ryzen 5 Pro 8540U processor. Overall I like it. Admittedly it does feel cheaper than an aluminum MacBook, but it's a fraction of the cost. Running Alpine + XFCE and it works like a champ for the dev work I need to do, as well as casual web stuff.
+After using MacBooks for years, I've finally switched to Linux full time. It's been a long time coming, and part of that journey is documented in [this post](posts/ad-libertatem-petendam/). I've owned a Thinkpad before and I was excited to jump back into the ecosystem. Picked up this T14 Gen 5 with 1TB SSD, 32GB of ram, and a AMD Ryzen 5 Pro 8540U processor. Overall I like it. Admittedly it does feel cheaper than an aluminum MacBook, but it's a fraction of the cost. Running Alpine + XFCE and it works like a champ for the dev work I need to do, as well as casual web stuff.
 
 ### Beelink SER8
 
