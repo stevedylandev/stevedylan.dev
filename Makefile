@@ -4,6 +4,7 @@ AIR    := $(GOBIN)/air
 TW     := ./bin/tailwindcss
 BIN    := ./bin/site
 TWV    := v4.3.0
+ADDR   ?= :5173
 
 # deploy: where the binary lives and the OpenRC service that runs it.
 # OpenRC uses supervise-daemon; restart re-execs the fresh binary and
@@ -38,7 +39,7 @@ dev-css:
 	$(TW) -i styles/tailwind.css -o assets/static/css/site.css --watch
 
 dev-air:
-	$(AIR)
+	SITE_ADDR=$(ADDR) $(AIR)
 
 serve: build ## run the production server
 	$(BIN) -mode serve
