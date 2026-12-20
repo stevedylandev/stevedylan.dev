@@ -1,0 +1,52 @@
+package layout
+
+import (
+	"go.stevedylan.dev/assets"
+	"go.stevedylan.dev/internal/config"
+)
+
+// Head renders the shared <head> metadata. path is the request path used
+// to build the canonical URL.
+templ Head(m Meta, path string) {
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+	<link rel="manifest" href="/site.webmanifest"/>
+	<link rel="canonical" href={ m.Canonical(path) }/>
+	<title>{ m.FullTitle() }</title>
+	<meta name="title" content={ m.FullTitle() }/>
+	<meta name="description" content={ m.Desc() }/>
+	<meta name="author" content={ config.Site.Author }/>
+	<meta name="theme-color" content="#121113"/>
+	<meta property="og:type" content={ m.OGType() }/>
+	<meta property="og:title" content={ m.Title }/>
+	<meta property="og:description" content={ m.Desc() }/>
+	<meta property="og:url" content={ m.Canonical(path) }/>
+	<meta property="og:site_name" content={ config.Site.Title }/>
+	<meta property="og:locale" content={ config.Site.OGLocale }/>
+	<meta property="og:image" content={ m.SocialImage() }/>
+	<meta property="og:image:width" content="1200"/>
+	<meta property="og:image:height" content="630"/>
+	if m.ArticleDate != "" {
+		<meta property="article:author" content={ config.Site.Author }/>
+		<meta property="article:published_time" content={ m.ArticleDate }/>
+	}
+	<meta property="twitter:card" content="summary_large_image"/>
+	<meta property="twitter:url" content={ m.Canonical(path) }/>
+	<meta property="twitter:title" content={ m.Title }/>
+	<meta property="twitter:description" content={ m.Desc() }/>
+	<meta property="twitter:image" content={ m.SocialImage() }/>
+	<link rel="alternate" type="application/rss+xml" title={ config.Site.Title } href={ config.Site.SiteURL + "/rss.xml" }/>
+	<link rel="webmention" href={ config.Site.SiteURL + "/api/webmention" }/>
+	<meta name="robots" content="noai, noimageai"/>
+	if m.AtUri != "" {
+		<link rel="site.standard.document" href={ m.AtUri }/>
+	}
+	<link rel="site.standard.publication" href="at://did:plc:ia2zdnhjaokf5lazhxrmj6eu/site.standard.publication/3mbykzswhqc2x"/>
+	<link rel="preload" href="/KatagamiMono-Variable.woff2" as="font" type="font/woff2" crossorigin/>
+	<link rel="stylesheet" href={ templ.SafeURL("/css/site.css?v=" + assets.SiteCSSVersion) }/>
+	<link rel="stylesheet" href="/css/chroma.css"/>
+}

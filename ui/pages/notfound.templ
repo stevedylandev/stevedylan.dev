@@ -1,0 +1,20 @@
+package pages
+
+import "go.stevedylan.dev/ui/layout"
+
+templ NotFound(dev bool) {
+	@layout.Base(
+		layout.Meta{
+			Title:       "Oops! You found a missing page!",
+			Description: "Oops! It looks like this page is lost in space!",
+		},
+		"/404",
+		dev,
+	) {
+		<h1 class="title mb-6">404 | Oops something went wrong</h1>
+		<p class="mb-8">Please use the navigation to find your way back</p>
+		<div class="my-4 grid justify-center">
+			<img src="/icon.png" width="256" height="256" alt="stevedylan.dev site logo" loading="eager"/>
+		</div>
+	}
+}

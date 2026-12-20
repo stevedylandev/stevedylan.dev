@@ -1,0 +1,191 @@
+package components
+
+import (
+	"go.stevedylan.dev/content"
+)
+
+// PostPreview renders one post in a listing. as selects the wrapping
+// element ("h2" for listings, anything else renders a div).
+templ PostPreview(p content.Post, as string, withDesc bool) {
+	<time datetime={ p.PublishDate.Format("2006-01-02T15:04:05Z07:00") } class="min-w-[120px] text-zinc-300">{ p.PublishDate.Format("2 Jan 2006") }</time>
+	if as == "h2" {
+		<h2>
+			<a href={ "/posts/" + p.Slug } class="style-link">{ p.Title }</a>
+		</h2>
+	} else {
+		<div>
+			<a href={ "/posts/" + p.Slug } class="style-link">{ p.Title }</a>
+		</div>
+	}
+	if withDesc {
+		<q class="mt-2 block italic line-clamp-3">{ p.Description }</q>
+	}
+}
+
+templ Pagination(prev, next *PaginationLink) {
+	if prev != nil || next != nil {
+		<nav class="flex items-center gap-x-4">
+			if prev != nil {
+				<a class="mr-auto py-2 sm:hover:text-accent" href={ prev.URL }>
+					if prev.SRLabel != "" {
+						<span class="sr-only">{ prev.SRLabel }</span>
+					}
+					if prev.Text != "" {
+						{ prev.Text }
+					} else {
+						Previous
+					}
+				</a>
+			}
+			if next != nil {
+				<a class="ml-auto py-2 sm:hover:text-accent" href={ next.URL }>
+					if next.SRLabel != "" {
+						<span class="sr-only">{ next.SRLabel }</span>
+					}
+					if next.Text != "" {
+						{ next.Text }
+					} else {
+						Next
+					}
+				</a>
+			}
+		</nav>
+	}
+}
+
+// BlogHero renders the post header: title, date, tags, description.
+templ BlogHero(p content.Post) {
+	<h1 class="title mb-3 sm:mb-1">{ p.Title }</h1>
+	<time datetime={ p.PublishDate.Format("2006-01-02T15:04:05Z07:00") }>{ p.PublishDate.Format("2 January 2006") }</time>
+	if len(p.Tags) > 0 {
+		<div class="mt-1 sm:mt-0 sm:inline sm:before:content-['|']">
+			<svg
+				aria-hidden="true"
+				focusable="false"
+				xmlns="http://www.w3.org/2000/svg"
+				class="inline-block h-6 w-6"
+				viewBox="0 0 24 24"
+				stroke-width="1.5"
+				stroke="currentColor"
+				fill="none"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+				<path d="M7.859 6h-2.834a2.025 2.025 0 0 0 -2.025 2.025v2.834c0 .537 .213 1.052 .593 1.432l6.116 6.116a2.025 2.025 0 0 0 2.864 0l2.834 -2.834a2.025 2.025 0 0 0 0 -2.864l-6.117 -6.116a2.025 2.025 0 0 0 -1.431 -.593z"/>
+				<path d="M17.573 18.407l2.834 -2.834a2.025 2.025 0 0 0 0 -2.864l-7.117 -7.116"/>
+				<path d="M6 9h-.01"/>
+			</svg>
+			for i, tag := range p.Tags {
+				<a class="cactus-link inline-block before:content-['#']" aria-label={ "View more blogs with the tag " + tag } href={ "/tags/" + tag }>{ tag }</a>
+				if i < len(p.Tags)-1 {
+					{ ", " }
+				}
+			}
+		</div>
+	}
+	<p class="mt-8">{ p.Description }</p>
+}
+
+// Diagram renders an inline image preview with an expandable zoom
+// overlay. Styles live in styles/tailwind.css, behaviour in /js/diagram.js.
+templ Diagram(src, alt, caption string) {
+	<div class="diagram-container" data-diagram-id={ diagramID(src) }>
+		<div class="diagram-preview" role="button" tabindex="0" aria-label={ "Expand diagram: " + alt }>
+			<img src={ src } alt={ alt } loading="lazy" draggable="false"/>
+			<span class="diagram-hint">
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<polyline points="15 3 21 3 21 9"></polyline>
+					<polyline points="9 21 3 21 3 15"></polyline>
+					<line x1="21" y1="3" x2="14" y2="10"></line>
+					<line x1="3" y1="21" x2="10" y2="14"></line>
+				</svg>
+			</span>
+		</div>
+		if caption != "" {
+			<p class="diagram-caption">{ caption }</p>
+		}
+		<div class="diagram-overlay" data-diagram-overlay={ diagramID(src) } role="dialog" aria-modal="true" aria-label={ "Diagram: " + alt }>
+			<div class="diagram-controls">
+				<button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+				<button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+				<button type="button" data-action="reset" title="Reset view" aria-label="Reset view">
+					<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 256 256"><path fill="currentColor" d="M222 128a94 94 0 0 1-92.74 94H128a93.43 93.43 0 0 1-64.5-25.65a6 6 0 1 1 8.24-8.72A82 82 0 1 0 70 70l-.19.19L39.44 98H72a6 6 0 0 1 0 12H24a6 6 0 0 1-6-6V56a6 6 0 0 1 12 0v34.34L61.63 61.4A94 94 0 0 1 222 128"/></svg>
+				</button>
+				<button type="button" data-action="close" title="Close" aria-label="Close">&times;</button>
+			</div>
+			<div class="diagram-viewport">
+				<img src={ src } alt={ alt } draggable="false"/>
+			</div>
+		</div>
+	</div>
+	<script src="/js/diagram.js" defer></script>
+}
+
+// ImageCollage renders a clickable image grid with an overlay viewer.
+// Styles in styles/tailwind.css, behaviour in /js/imagecollage.js.
+templ ImageCollage(srcs, alts []string) {
+	<div class="image-collage">
+		<div class="collage-grid">
+			for i, src := range srcs {
+				<button type="button" class="collage-item" data-index={ indexAttr(i) } aria-label={ "Expand image: " + altAt(alts, i) }>
+					<img src={ src } alt={ altAt(alts, i) } loading="lazy"/>
+				</button>
+			}
+		</div>
+		<div class="collage-overlay" id="collage-overlay" role="dialog" aria-modal="true" aria-label="Expanded image" tabindex="-1">
+			<img src="" alt="Expanded image preview" id="expanded-image"/>
+		</div>
+	</div>
+	<script src="/js/imagecollage.js" defer></script>
+}
+
+// Webmentions renders a hidden section hydrated client-side from
+// /api/webmention?target=<this page>.
+templ Webmentions() {
+	<section id="webmentions" class="mt-12 border-t border-zinc-200 pt-6 dark:border-zinc-700" data-show="false" hidden>
+		<h2 class="title text-lg">Webmentions</h2>
+		<ul id="webmention-list" class="mt-4 space-y-2 text-sm"></ul>
+	</section>
+	<script>
+		(async function loadWebmentions() {
+			var section = document.getElementById('webmentions');
+			var list = document.getElementById('webmention-list');
+			if (!section || !list) return;
+
+			var target = window.location.origin + window.location.pathname;
+			try {
+				var res = await fetch('/api/webmention?target=' + encodeURIComponent(target));
+				if (!res.ok) return;
+				var data = await res.json();
+				if (!data.mentions || !data.mentions.length) return;
+
+				list.innerHTML = '';
+				for (var i = 0; i < data.mentions.length; i++) {
+					var m = data.mentions[i];
+					var li = document.createElement('li');
+					var a = document.createElement('a');
+					a.href = m.source;
+					a.rel = 'nofollow ugc noopener noreferrer';
+					a.target = '_blank';
+					a.className = 'underline hover:text-link';
+					try {
+						a.textContent = new URL(m.source).host;
+					} catch (e) {
+						a.textContent = m.source;
+					}
+					var when = document.createElement('span');
+					when.className = 'ml-2 text-zinc-500';
+					when.textContent = new Date(m.verifiedAt).toLocaleDateString();
+					li.append(a, when);
+					list.append(li);
+				}
+
+				section.hidden = false;
+				section.dataset.show = 'true';
+			} catch (e) {
+				// silently ignore — mentions are non-critical
+			}
+		})();
+	</script>
+}

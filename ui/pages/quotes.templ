@@ -1,0 +1,39 @@
+package pages
+
+import (
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/ui/layout"
+)
+
+templ QuotesPage(quote *clients.Quote, fetchErr string, dev bool) {
+	@layout.Base(layout.Meta{Title: "/quotes", Description: "A quote for today"}, "/quotes", dev) {
+		<div class="flex flex-col items-start justify-start gap-6">
+			<h1 class="title">/quotes</h1>
+			<figure class="flex max-w-2xl flex-col gap-4">
+				<blockquote class="text-sm leading-relaxed">
+					“{ quoteText(quote) }”
+				</blockquote>
+				<figcaption class="text-sm opacity-70">
+					— { quoteAuthor(quote) }
+					if quote != nil && quote.Source != nil && *quote.Source != "" {
+						<span class="italic">, { *quote.Source }</span>
+					}
+				</figcaption>
+			</figure>
+		</div>
+	}
+}
+
+func quoteText(q *clients.Quote) string {
+	if q == nil {
+		return ""
+	}
+	return q.Text
+}
+
+func quoteAuthor(q *clients.Quote) string {
+	if q == nil {
+		return ""
+	}
+	return q.Author
+}

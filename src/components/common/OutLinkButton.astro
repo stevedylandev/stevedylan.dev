@@ -1,9 +1,0 @@
----
-const { link, site, image } = Astro.props;
-import { Image } from "astro:assets";
----
-
-<a class="flex items-center justify-start gap-2 font-bold" href={link} target="_blank">
-	<Image src={image} width={30} height={30} alt={`${site} logo`} />
-	Read this post on {site}
-</a>

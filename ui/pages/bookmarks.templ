@@ -1,0 +1,33 @@
+package pages
+
+import (
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/ui/components"
+	"go.stevedylan.dev/ui/layout"
+)
+
+templ BookmarksPage(categories []clients.BookmarkCategory, fetchErr string, dev bool) {
+	@layout.Base(layout.Meta{Title: "/bookmarks", Description: "Links I've saved and want to read"}, "/bookmarks", dev) {
+		<div class="flex min-h-screen flex-col items-start justify-start gap-6">
+			<h1 class="title">/bookmarks</h1>
+			if fetchErr != "" {
+				<p class="text-red-400 text-sm">Could not load bookmarks: { fetchErr }</p>
+			} else if len(categories) == 0 {
+				<p class="text-zinc-300 text-sm">no bookmarks yet</p>
+			} else {
+				<div class="flex flex-col w-full gap-8">
+					for _, category := range categories {
+						if len(category.Links) > 0 {
+							<div class="flex flex-col w-full">
+								<h2 class="text-sm font-semibold uppercase tracking-widest opacity-70 mb-2">{ category.Name }</h2>
+								for _, link := range category.Links {
+									@components.LinkCard(link)
+								}
+							</div>
+						}
+					}
+				</div>
+			}
+		</div>
+	}
+}

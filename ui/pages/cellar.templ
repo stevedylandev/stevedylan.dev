@@ -1,0 +1,121 @@
+package pages
+
+import (
+	"strings"
+
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/ui/components"
+	"go.stevedylan.dev/ui/layout"
+)
+
+templ CellarPage(wines []clients.Wine, cellarURL string, fetchErr string, dev bool) {
+	@layout.Base(layout.Meta{Title: "/cellar", Description: "My wine tasting log"}, "/cellar", dev) {
+		<div class="flex min-h-screen flex-col items-start justify-start gap-6">
+			<h1 class="title">/cellar</h1>
+			if fetchErr != "" {
+				<p class="text-red-400 text-sm">Could not load wines: { fetchErr }</p>
+			} else if len(wines) == 0 {
+				<p class="text-zinc-300 text-sm">no wines yet</p>
+			} else {
+				<div class="flex flex-col w-full">
+					for _, wine := range wines {
+						@components.WineCard(wine, cellarURL)
+					}
+				</div>
+			}
+		</div>
+	}
+}
+
+templ WineDetailPage(wine *clients.Wine, cellarURL string, fetchErr string, dev bool) {
+	@layout.Base(wineMeta(wine), winePath(wine), dev) {
+		<div class="flex flex-col gap-6 w-full pb-16">
+			if fetchErr != "" {
+				<p class="text-red-400 text-sm">Could not load wine: { fetchErr }</p>
+			} else if wine != nil {
+				<h1 class="title" style="letter-spacing:-0.5px">{ wine.Name }</h1>
+				<div class="grid grid-cols-2 gap-6 items-center wine-detail-top">
+					if wine.HasImage {
+						<div class="w-full">
+							<img
+								src={ cellarURL + "/wines/" + wine.ShortID + "/image" }
+								alt={ "Bottle photo of " + wine.Name }
+								class="w-full object-cover rounded wine-image"
+								loading="eager"
+							/>
+						</div>
+					}
+					if !wine.Wishlist {
+						<div class="flex flex-col items-center gap-4 p-3">
+							<img
+								src={ cellarURL + "/api/wines/" + wine.ShortID + "/pentagon.svg" }
+								alt={ "Pentagon chart of taste profile for " + wine.Name }
+								width="250"
+								height="250"
+								loading="eager"
+							/>
+							<img
+								src={ cellarURL + "/api/wines/" + wine.ShortID + "/bars.svg" }
+								alt={ "Bar chart of appearance and nose for " + wine.Name }
+								width="250"
+								loading="eager"
+							/>
+						</div>
+					}
+				</div>
+				<div class="flex flex-col gap-1">
+					if wine.Origin != nil && *wine.Origin != "" {
+						<div class="flex gap-3 text-sm">
+							<span class="text-xs opacity-70">origin</span>
+							<span>{ *wine.Origin }</span>
+						</div>
+					}
+					if wine.Grape != nil && *wine.Grape != "" {
+						<div class="flex gap-3 text-sm">
+							<span class="text-xs opacity-70">grape</span>
+							<span>{ *wine.Grape }</span>
+						</div>
+					}
+				</div>
+				if wine.Notes != nil && *wine.Notes != "" {
+					<div class="flex flex-col gap-1">
+						<span class="text-xs opacity-70">notes</span>
+						<p class="whitespace-pre-wrap">{ *wine.Notes }</p>
+					</div>
+				}
+				if wine.Background != nil && *wine.Background != "" {
+					<div class="flex flex-col gap-1">
+						<span class="text-xs opacity-70">background</span>
+						<p class="whitespace-pre-wrap">{ *wine.Background }</p>
+					</div>
+				}
+			}
+		</div>
+		<a href="/cellar" class="text-sm">← cellar</a>
+	}
+}
+
+func wineMeta(w *clients.Wine) layout.Meta {
+	if w == nil {
+		return layout.Meta{Title: "Wine"}
+	}
+	meta := layout.Meta{Title: w.Name}
+	if w.Origin != nil || w.Grape != nil {
+		parts := []string{}
+		if w.Origin != nil {
+			parts = append(parts, *w.Origin)
+		}
+		if w.Grape != nil {
+			parts = append(parts, *w.Grape)
+		}
+		meta.Description = strings.Join(parts, " · ")
+	}
+	return meta
+}
+
+func winePath(w *clients.Wine) string {
+	if w != nil {
+		return "/cellar/" + w.ShortID
+	}
+	return "/cellar"
+}

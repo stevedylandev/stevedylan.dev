@@ -1,0 +1,58 @@
+package pages
+
+import (
+	"strings"
+
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/internal/render"
+	"go.stevedylan.dev/ui/layout"
+)
+
+// gitSnippet is the highlighted "ssh git.stevedylan.dev" line on /git.
+var gitSnippet = func() string {
+	var sb strings.Builder
+	if err := render.New(render.Options{}).MarkdownTo(&sb, []byte("```bash\nssh git.stevedylan.dev\n```")); err != nil {
+		return "<pre><code>ssh git.stevedylan.dev</code></pre>"
+	}
+	return strings.TrimSpace(sb.String())
+}()
+
+templ GitPage(repos []clients.Repo, fetchErr string, dev bool) {
+	@layout.Base(layout.Meta{Title: "/git", Description: "Access the open source repos I'm working on"}, "/git", dev) {
+		<div class="flex min-h-screen flex-col items-start justify-start gap-6">
+			<h1 class="title">/git</h1>
+			<p>
+				You can browse my open source repos on
+				<a href="https://git.stevedylan.dev" target="_blank" rel="noreferrer" class="style-link">git.stevedylan.dev</a>.
+				View them on the web, or visit over SSH:
+			</p>
+			<div class="w-full">@templ.Raw(gitSnippet)</div>
+			<p>
+				You can also checkout my
+				<a href="https://github.com/stevedylandev" target="_blank" rel="noreferrer" class="style-link">GitHub</a> { "for other work and contributions." }
+			</p>
+			if fetchErr != "" {
+				<p class="text-red-400 text-sm">Could not load repos: { fetchErr }</p>
+			} else if len(repos) == 0 {
+				<p class="text-zinc-300 text-sm">no repos yet</p>
+			} else {
+				<div class="flex w-full flex-col">
+					for _, repo := range repos {
+						<a
+							href={ repo.URL }
+							target="_blank"
+							rel="noopener noreferrer"
+							class="flex items-center justify-between gap-4 border-b border-[#333] py-3 no-underline transition-opacity hover:opacity-70"
+						>
+							<div class="flex min-w-0 flex-col gap-0.5">
+								<span class="truncate text-base">{ repo.Name }</span>
+								<span class="truncate text-xs opacity-70">{ repo.CloneSSH }</span>
+							</div>
+							<span class="flex-shrink-0 text-xs opacity-70">{ repo.LastCommit.UTC().Format("Jan 2, 2006") }</span>
+						</a>
+					}
+				</div>
+			}
+		</div>
+	}
+}

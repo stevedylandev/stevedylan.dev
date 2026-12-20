@@ -1,0 +1,56 @@
+package pages
+
+import (
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/ui/components"
+	"go.stevedylan.dev/ui/layout"
+)
+
+type librarySection struct {
+	Label string
+	Items []clients.Book
+}
+
+func librarySections(books []clients.Book) []librarySection {
+	filter := func(status string) []clients.Book {
+		var out []clients.Book
+		for _, b := range books {
+			if b.Status == status {
+				out = append(out, b)
+			}
+		}
+		return out
+	}
+	return []librarySection{
+		{Label: "Reading", Items: filter("reading")},
+		{Label: "Read", Items: filter("read")},
+		{Label: "On the Shelf", Items: filter("shelf")},
+		{Label: "Wishlist", Items: filter("wishlist")},
+	}
+}
+
+templ LibraryPage(books []clients.Book, fetchErr string, dev bool) {
+	@layout.Base(layout.Meta{Title: "/library", Description: "Books I'm reading, have read, and want to read"}, "/library", dev) {
+		<div class="flex min-h-screen flex-col items-start justify-start gap-6">
+			<h1 class="title">/library</h1>
+			if fetchErr != "" {
+				<p class="text-red-400 text-sm">Could not load books: { fetchErr }</p>
+			} else if len(books) == 0 {
+				<p class="text-zinc-300 text-sm">no books yet</p>
+			} else {
+				<div class="flex flex-col w-full gap-8">
+					for _, section := range librarySections(books) {
+						if len(section.Items) > 0 {
+							<details open class="flex flex-col w-full">
+								<summary class="text-sm font-semibold uppercase tracking-widest opacity-70 mb-2">{ section.Label }</summary>
+								for _, book := range section.Items {
+									@components.BookCard(book)
+								}
+							</details>
+						}
+					}
+				</div>
+			}
+		</div>
+	}
+}

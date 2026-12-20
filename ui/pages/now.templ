@@ -1,0 +1,200 @@
+package pages
+
+import (
+	"net/url"
+	"strings"
+	"time"
+
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/internal/render"
+	"go.stevedylan.dev/ui/components"
+	"go.stevedylan.dev/ui/layout"
+)
+
+templ NowPage(weather string, posts []clients.NowPost, loadErr bool, dev bool) {
+	@layout.Base(layout.Meta{Title: "/now", Description: "What I'm up to recently"}, "/now", dev) {
+		<div class="space-y-6">
+			<h1 class="title">/now</h1>
+			<div class="flex text-sm text-zinc-300 items-center gap-x-3 gap-y-1 flex-wrap">
+				@components.Weather(weather, false)
+			</div>
+			<p>What I'm up to recently</p>
+			<ul class="list-disc pl-4 space-y-4">
+				<li>Working as Senior Solutions Engineer at Stablecore</li>
+				<li>Updating this site with fun stuff</li>
+				<li>Tinkering in Go</li>
+				<li>Building out my Linux setup</li>
+				<li>Reading The Book of the New Sun series</li>
+				<li>Watching birds</li>
+			</ul>
+			<p class="text-zinc-300">Last updated: Dec 6th, 2026</p>
+			<div class="flex flex-row justify-between items-center w-full pt-12 pb-6">
+				<h2 class="title">Updates</h2>
+				<div class="flex gap-2 items-center">
+					<a class="inline-block p-2 sm:hover:text-link" href="https://posts.stevedylan.dev/feed.xml" target="_blank" rel="noopener noreferrer">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="h-6 w-6"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+								<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path>
+								<circle cx="5" cy="19" r="1"></circle>
+							</g>
+						</svg>
+						<span class="sr-only">RSS</span>
+					</a>
+				</div>
+			</div>
+			@components.NowUpdates(posts, loadErr)
+		</div>
+	}
+}
+
+templ NowPostPage(post *clients.NowPost, status int, fetchErr string, dev bool) {
+	@nowPostLayout(post, status, fetchErr, dev)
+}
+
+templ nowPostLayout(post *clients.NowPost, status int, fetchErr string, dev bool) {
+	@layout.Base(nowPostMeta(post, fetchErr), nowPostPath(post), dev) {
+		<article>
+			if fetchErr != "" || post == nil {
+				<h1 class="title mb-4">{ nowPostErrorTitle(status) }</h1>
+				<p class="text-zinc-300 mb-8">{ nowPostErrorMessage(status, fetchErr) }</p>
+				<a class="style-link" href="/now">&larr; Back to Now</a>
+			} else {
+				if post.Title != nil && *post.Title != "" {
+					<h1 class="title mb-2">{ *post.Title }</h1>
+				}
+				<div class="flex text-sm text-zinc-300 items-center gap-x-3 gap-y-1 flex-wrap">
+					<time>{ nowPostDate(post) }</time>
+					if post.Weather != nil && *post.Weather != "" {
+						@components.Weather(*post.Weather, true)
+					}
+				</div>
+				<div class="prose prose-invert max-w-none my-4">
+					@templ.Raw(nowPostContent(post))
+				</div>
+				<div class="mt-12 flex items-center justify-between">
+					<a class="style-link" href="/now">&larr; Now</a>
+					<div class="flex gap-6">
+						<button id="share-btn" class="text-sm text-zinc-300 hover:text-zinc-100 transition-colors">
+							Share
+						</button>
+						<a
+							class="text-sm text-zinc-300 hover:text-zinc-100 transition-colors"
+							href={ "mailto:contact@stevedylan.dev?subject=" + url.QueryEscape("Re: "+nowPostTitle(post)) }
+						>
+							Reply via Email
+						</a>
+					</div>
+				</div>
+			}
+		</article>
+		<script>
+			(function () {
+				var btn = document.getElementById('share-btn');
+				if (!btn) return;
+				btn.addEventListener('click', function () {
+					var url = window.location.href;
+					navigator.clipboard.writeText(url).then(function () {
+						var originalText = btn.textContent;
+						btn.textContent = 'Copied!';
+						setTimeout(function () {
+							btn.textContent = originalText;
+						}, 2000);
+					}).catch(function (err) {
+						console.error('Failed to copy URL:', err);
+						alert('Failed to copy URL');
+					});
+				});
+			})();
+		</script>
+	}
+}
+
+func nowPostTitle(p *clients.NowPost) string {
+	if p != nil && p.Title != nil {
+		return *p.Title
+	}
+	return "Post"
+}
+
+func nowPostMeta(p *clients.NowPost, fetchErr string) layout.Meta {
+	if fetchErr != "" || p == nil {
+		if p != nil && p.Title != nil {
+			return layout.Meta{Title: *p.Title}
+		}
+		return layout.Meta{Title: nowPostErrorTitle(0)}
+	}
+	title := "Post"
+	if p.Title != nil && *p.Title != "" {
+		title = *p.Title
+	}
+	description := "A post"
+	if p.MetaDescription != nil && *p.MetaDescription != "" {
+		description = *p.MetaDescription
+	} else if p.Content != "" {
+		content := p.Content
+		if len(content) > 160 {
+			content = content[:160]
+		}
+		description = content
+	}
+	return layout.Meta{Title: title, Description: description}
+}
+
+func nowPostPath(p *clients.NowPost) string {
+	if p != nil {
+		return "/now/" + p.Slug
+	}
+	return "/now"
+}
+
+func nowPostDate(p *clients.NowPost) string {
+	if p == nil || p.PublishedDate == nil {
+		return ""
+	}
+	if t, err := time.Parse(time.RFC3339Nano, *p.PublishedDate); err == nil {
+		return t.UTC().Format("1/2/2006")
+	} else if t, err := time.Parse(time.RFC3339, *p.PublishedDate); err == nil {
+		return t.UTC().Format("1/2/2006")
+	}
+	return *p.PublishedDate
+}
+
+func nowPostContent(p *clients.NowPost) string {
+	if p == nil || p.Content == "" {
+		return ""
+	}
+	var sb strings.Builder
+	if err := render.NewPlain().MarkdownTo(&sb, []byte(p.Content)); err != nil {
+		return ""
+	}
+	return sb.String()
+}
+
+func nowPostErrorTitle(status int) string {
+	if status == httpStatusNotFound {
+		return "Not Found"
+	}
+	if status >= 500 {
+		return "Error"
+	}
+	return "Post"
+}
+
+func nowPostErrorMessage(status int, fetchErr string) string {
+	if status == httpStatusNotFound {
+		return "The post you're looking for doesn't exist."
+	}
+	_ = fetchErr
+	return "Something went wrong while loading this post."
+}
+
+const httpStatusNotFound = 404

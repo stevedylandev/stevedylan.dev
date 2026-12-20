@@ -1,0 +1,91 @@
+package pages
+
+import (
+	"time"
+
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/ui/layout"
+)
+
+templ ArtCalendarPage(artwork *clients.Artwork, fetchErr string, dev bool) {
+	@layout.Base(layout.Meta{Title: "/art-calendar", Description: "A different painting every day from the Art Institute of Chicago."}, "/art-calendar", dev) {
+		<div class="flex min-h-screen flex-col items-start justify-start gap-6">
+			<div class="flex flex-col gap-1 w-full">
+				<div class="flex flex-row justify-between items-center w-full">
+					<h1 class="title">/art-calendar</h1>
+					<div class="flex gap-2 items-center">
+						<a class="inline-block p-2 sm:hover:text-link" href="https://easel.stevedylan.dev/feed.xml" target="_blank" rel="noopener noreferrer">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								class="h-6 w-6"
+								viewBox="0 0 24 24"
+								stroke-width="1.5"
+								stroke="currentColor"
+								fill="none"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+									<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path>
+									<circle cx="5" cy="19" r="1"></circle>
+								</g>
+							</svg>
+							<span class="sr-only">RSS</span>
+						</a>
+					</div>
+				</div>
+				<p class="text-sm opacity-70">
+					{ time.Now().Format("2 January 2006") }
+				</p>
+			</div>
+			if fetchErr != "" || artwork == nil {
+				<p class="text-red-400 text-sm">
+					Couldn't load today's painting{ artErrSuffix(fetchErr) }.
+				</p>
+			} else {
+				<article class="flex flex-col w-full gap-6">
+					if artwork.ImageURL != nil && *artwork.ImageURL != "" {
+						<img src={ *artwork.ImageURL } alt={ artwork.Title } loading="eager" class="w-full h-auto"/>
+					}
+					<div class="flex flex-col gap-1">
+						<h2 class="text-xl italic text-accent-2">{ artwork.Title }</h2>
+						if artwork.ArtistDisplay != nil && *artwork.ArtistDisplay != "" {
+							<p class="text-sm whitespace-pre-line">{ *artwork.ArtistDisplay }</p>
+						}
+					</div>
+					<dl class="grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
+						@artFact("Date", artwork.DateDisplay)
+						@artFact("Origin", artwork.PlaceOfOrigin)
+						@artFact("Medium", artwork.MediumDisplay)
+						@artFact("Dimensions", artwork.Dimensions)
+						@artFact("Credit", artwork.CreditLine)
+					</dl>
+					if artwork.ShortDescription != nil && *artwork.ShortDescription != "" {
+						<p class="text-sm">{ *artwork.ShortDescription }</p>
+					}
+					if artwork.SourceURL != nil && *artwork.SourceURL != "" {
+						<a class="style-link self-start" href={ *artwork.SourceURL } target="_blank" rel="noopener">
+							View on artic.edu
+						</a>
+					}
+				</article>
+			}
+		</div>
+	}
+}
+
+func artErrSuffix(fetchErr string) string {
+	if fetchErr != "" {
+		return ": " + fetchErr
+	}
+	return ""
+}
+
+templ artFact(label string, value *string) {
+	if value != nil && *value != "" {
+		<dt class="opacity-70 uppercase tracking-widest text-xs">
+			{ label }
+		</dt>
+		<dd>{ *value }</dd>
+	}
+}

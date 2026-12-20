@@ -1,0 +1,85 @@
+package pages
+
+import (
+	"net/url"
+	"time"
+
+	"go.stevedylan.dev/ui/layout"
+)
+
+// MentionGroup is one target page's mentions.
+type MentionGroup struct {
+	Target string
+	Items  []Mention
+}
+
+// Mention is one verified webmention.
+type Mention struct {
+	Source     string
+	Target     string
+	VerifiedAt string
+}
+
+func mentionPath(target string) string {
+	if u, err := url.Parse(target); err == nil {
+		return u.Path
+	}
+	return target
+}
+
+func mentionHost(source string) string {
+	if u, err := url.Parse(source); err == nil {
+		return u.Host
+	}
+	return source
+}
+
+func mentionDate(verifiedAt string) string {
+	if t, err := time.Parse(time.RFC3339Nano, verifiedAt); err == nil {
+		return t.UTC().Format("1/2/2006")
+	} else if t, err := time.Parse(time.RFC3339, verifiedAt); err == nil {
+		return t.UTC().Format("1/2/2006")
+	}
+	return verifiedAt
+}
+
+templ WebmentionsPage(groups []MentionGroup, dev bool) {
+	@layout.Base(layout.Meta{Title: "/webmentions", Description: "Webmentions received across my site"}, "/webmentions", dev) {
+		<div class="space-y-6">
+			<h1 class="title mb-6">/webmentions</h1>
+			<p class="text-zinc-300">
+				Pages and posts around the web that have linked here.
+			</p>
+			if len(groups) == 0 {
+				<p class="text-zinc-400">No webmentions yet.</p>
+			} else {
+				<div class="space-y-8">
+					for _, group := range groups {
+						<section>
+							<h2 class="font-semibold">
+								<a class="style-link" href={ group.Target }>
+									{ mentionPath(group.Target) }
+								</a>
+								<span class="ml-2 text-sm text-zinc-500">
+									{ fmtInt(len(group.Items)) }
+								</span>
+							</h2>
+							<ul class="mt-3 space-y-2 text-sm">
+								for _, m := range group.Items {
+									<li class="flex items-center gap-2">
+										<a class="underline hover:text-link" href={ m.Source } target="_blank" rel="nofollow ugc noopener noreferrer">
+											{ mentionHost(m.Source) }
+										</a>
+										<span class="text-zinc-500">
+											{ mentionDate(m.VerifiedAt) }
+										</span>
+									</li>
+								}
+							</ul>
+						</section>
+					}
+				</div>
+			}
+		</div>
+	}
+}

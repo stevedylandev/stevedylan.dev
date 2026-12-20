@@ -4,33 +4,49 @@
 
 </br>
 
-My personal website and digital garden for all my writing and interests. Built with [Astro](https://astro.build), originally based on the [Astro Cactus theme](https://astro.build/themes/details/astro-cactus/) but significantly diverged over the years. Most content is `prerendered`, while some pages are server-rendered per request via `export const prerender = false` to pull live data from external services.
+My personal website and digital garden for all my writing and interests. A Go rewrite of my long-running [Astro](https://astro.build) site, now compiled into a single self-contained binary with [templ](https://templ.guide), goldmark, chroma, and the Tailwind v4 standalone CLI. Most content is `prerendered` from an embedded route table, while some pages are server-rendered per request to pull live data from external services.
 
 ### Structure
 
 ```
-stevedylan.dev/
-├── public/             # static assets, icons, fonts
-├── scripts/            # build/utility scripts
-├── src/
-│   ├── assets/         # images used in posts/pages
-│   ├── components/     # Astro components
-│   ├── content/        # MDX posts and pages (collections)
-│   │   ├── pages/
-│   │   └── post/
-│   ├── data/           # static data sources
-│   ├── layouts/        # page layouts
-│   ├── pages/          # routes (static + SSR)
-│   ├── styles/         # global CSS
-│   ├── utils/          # helpers
-│   └── site.config.ts  # site-wide config
-├── astro.config.mjs
-└── wrangler.toml       # Cloudflare config
+go.stevedylan.dev/
+├── assets/             # go:embed of the whole static tree (fonts, icons, images, JS, CSS)
+│   └── static/
+│       ├── blog-images/
+│       ├── css/
+│       ├── img/
+│       ├── js/
+│       └── audio/
+├── cmd/
+│   ├── site/           # entrypoint: -mode serve | build | dev
+│   ├── parse-birds/    # eBird CSV → sightings JSON
+│   └── send-webmentions/
+├── content/
+│   ├── page/           # standalone pages (collection)
+│   └── post/           # blog posts (collection)
+├── deploy/             # OpenRC init, site.env
+├── internal/
+│   ├── clients/        # HTTP clients for the andromeda services
+│   ├── config/         # site metadata + service base URLs
+│   ├── feed/           # RSS feeds and sitemap generation
+│   ├── render/         # markdown pipeline: goldmark + chroma
+│   ├── routes/         # static route table + content-derived routes
+│   ├── server/         # router, static handler, dev SSE hub
+│   ├── site/           # wiring: render pipeline → templ components
+│   └── webmention/     # W3C webmention receiver (SQLite)
+├── styles/             # tailwind.css source
+├── ui/                 # templ templates: layout, components, pages
+│   ├── components/
+│   ├── data/           # menu links, socials, UI data
+│   ├── layout/
+│   └── pages/
+├── Makefile            # tools, dev, build, deploy
+└── go.mod
 ```
 
 ### Dynamic Pages
 
-![diagram](./public/blog-images/personal-site-structure.svg)
+![diagram](./assets/static/blog-images/personal-site-structure.svg)
 
 Dynamic pages fetch from small atomic services I run separately (see [andromeda.build](https://andromeda.build)) rather than bundling everything into one massive app.
 

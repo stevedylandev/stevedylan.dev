@@ -1,0 +1,28 @@
+#!/sbin/openrc-run
+
+description="stevedylan.dev Go site — SSR + embedded static, loopback only"
+
+supervisor=supervise-daemon
+# Source the env inside the supervised process — and EXPORT it (set -a):
+# openrc-run makes conf.d values available to the init-script shell but
+# never exports them, and plain `.` sets shell vars that `exec` drops.
+# Without this the binary falls back to defaults, including a relative
+# webmentions.db in the root-owned working directory, which kills it at
+# startup. Each respawn re-reads conf.d, so env edits apply without a
+# service restart.
+command="/bin/sh"
+command_args="-c 'set -a; . /etc/conf.d/stevedylan-go; set +a; exec /opt/stevedylan/site -mode serve'"
+command_user="stevedylandev:stevedylandev"
+directory="/opt/stevedylan"
+respawn_delay="2"
+
+output_log="/var/log/stevedylan-go.log"
+error_log="/var/log/stevedylan-go.log"
+
+depend() {
+	need net
+	# andromeda's compose services publish the loopback ports this site
+	# fetches from. Ordering only — supervise-daemon respawn covers any
+	# gap while docker restarts.
+	after docker
+}

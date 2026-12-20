@@ -1,0 +1,405 @@
+/*
+ * Tailwind input for stevedylan.dev (Go port).
+ * Ported from src/styles/global.css in the Astro site.
+ * Build: ./bin/tailwindcss -i styles/tailwind.css -o static/css/site.css --minify
+ */
+
+@font-face {
+	font-family: "Katagami Mono";
+	src: url("/KatagamiMono-Variable.woff2") format("woff2");
+	font-weight: 100 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Katagami Mono";
+	src: url("/KatagamiMono-Italic-Variable.woff2") format("woff2");
+	font-weight: 100 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Class sources: templ templates and Go code live outside the default
+   scan for a CSS-only build, so point Tailwind at them explicitly. */
+@source "../ui";
+@source "../cmd";
+@source "../internal";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--color-bgColor: var(--theme-bg);
+	--color-textColor: var(--theme-text);
+	--color-link: var(--theme-link);
+	--color-accent: var(--theme-accent);
+	--color-accent-2: var(--theme-accent-2);
+
+	--font-sans:
+		"Katagami Mono", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+		"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+	--animate-fade-in: fadeIn 1s ease-in forwards;
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@layer base {
+	:root {
+		color-scheme: dark;
+		--theme-bg: #121113;
+		--theme-link: #ffffff;
+		--theme-text: #ffffff;
+		--theme-accent: #ffffff;
+		--theme-accent-2: #ffffff;
+		--theme-quote: #ffffff;
+		--theme-menu-bg: rgb(0, 0, 0 / 0.85);
+	}
+
+	:root.dark {
+		color-scheme: dark;
+		--theme-bg: #121113;
+		--theme-link: #ffffff;
+		--theme-text: #ffffff;
+		--theme-accent: #ffffff;
+		--theme-accent-2: #ffffff;
+		--theme-quote: #ffffff;
+		--theme-menu-bg: rgb(0, 0, 0 / 0.85);
+	}
+
+	html {
+		@apply h-full scroll-smooth border-t-2 border-textColor bg-[#121113];
+	}
+
+	html body {
+		@apply mx-auto flex h-full max-w-3xl flex-col bg-[#121113] px-4 pt-16 font-sans text-sm font-normal text-textColor antialiased;
+	}
+
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: #121113;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: #121113;
+		border-radius: 10px;
+	}
+}
+
+@utility style-link {
+	background-size: 100% 6px;
+	background-position: bottom;
+	background-repeat: repeat-x;
+	background-image: linear-gradient(
+		transparent,
+		transparent 5px,
+		var(--theme-text) 5px,
+		var(--theme-text)
+	);
+	&:hover {
+		background-image: linear-gradient(
+			transparent,
+			transparent 4px,
+			var(--theme-link) 4px,
+			var(--theme-link)
+		);
+	}
+}
+
+@utility title {
+	@apply text-2xl font-semibold text-accent-2;
+}
+
+.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	background-size: 100% 6px;
+	background-position: bottom;
+	background-repeat: repeat-x;
+	background-image: linear-gradient(
+		transparent,
+		transparent 5px,
+		var(--theme-text) 5px,
+		var(--theme-text)
+	);
+	text-decoration: none;
+}
+.prose
+	:where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+	background-image: linear-gradient(
+		transparent,
+		transparent 4px,
+		var(--theme-link) 4px,
+		var(--theme-link)
+	);
+}
+.prose
+	:where(strong):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	font-weight: 700;
+}
+.prose
+	:where(code):not(
+		:where(pre code, [class~="not-prose"], [class~="not-prose"] *)
+	) {
+	border: 1px dotted #666;
+	border-radius: 2px;
+}
+.prose
+	:where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border-left-width: 4px;
+	border-left-color: var(--color-zinc-500);
+}
+.prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border-top-style: dashed;
+}
+.prose :where(table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border-collapse: collapse;
+	border: 1px solid #666;
+}
+.prose
+	:where(thead):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border-bottom: 1px solid #666;
+}
+.prose
+	:where(thead th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	font-weight: 700;
+	border: 1px solid #666;
+	padding: 0.5em 0.75em;
+}
+.prose
+	:where(tbody tr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border-bottom: 1px solid #666;
+}
+.prose
+	:where(tbody td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border: 1px solid #666;
+	padding: 0.5em 0.75em;
+}
+.prose :where(tfoot):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	border-top: 1px solid #666;
+}
+.prose-sm
+	:where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+.prose-cactus {
+	--tw-prose-body: var(--theme-text);
+	--tw-prose-headings: var(--theme-accent-2);
+	--tw-prose-links: var(--theme-text);
+	--tw-prose-bold: var(--theme-text);
+	--tw-prose-bullets: var(--theme-text);
+	--tw-prose-quotes: var(--theme-quote);
+	--tw-prose-code: var(--theme-text);
+	--tw-prose-th-borders: #666;
+}
+
+/* --- Diagram component (ported from Diagram.astro scoped styles) --- */
+.diagram-container {
+	position: relative;
+	width: 100%;
+	margin: 1.5rem 0;
+}
+.diagram-preview {
+	position: relative;
+	cursor: zoom-in;
+	border: 1px dashed #333;
+	border-radius: 4px;
+	padding: 1rem;
+	transition: border-color 0.2s ease;
+}
+.diagram-preview:hover {
+	border-color: #555;
+}
+.diagram-preview img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.diagram-hint {
+	position: absolute;
+	bottom: 0.5rem;
+	right: 0.5rem;
+	color: #888;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	line-height: 1;
+}
+.diagram-preview:hover .diagram-hint {
+	opacity: 0.8;
+}
+.diagram-caption {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	color: #888;
+	text-align: center;
+}
+.diagram-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100dvh;
+	background-color: #121113;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: all 0.3s ease;
+	z-index: 9999;
+}
+.diagram-overlay.active {
+	background-color: #121113;
+	opacity: 1;
+	pointer-events: all;
+}
+.diagram-controls {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	display: flex;
+	gap: 0.5rem;
+	z-index: 10000;
+}
+.diagram-controls button {
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	color: white;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: 'Katagami Mono', monospace;
+	font-size: 1rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.15s ease;
+}
+.diagram-controls button:hover:not(:disabled) {
+	background: rgba(255, 255, 255, 0.2);
+}
+.diagram-controls button:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+.diagram-viewport {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	touch-action: none;
+}
+.diagram-viewport img {
+	max-width: 90%;
+	max-height: 90vh;
+	object-fit: contain;
+	transform-origin: 0 0;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+/* --- ImageCollage component (ported from ImageCollage.astro) --- */
+.image-collage {
+	position: relative;
+	width: 100%;
+}
+.collage-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 0.5rem;
+	width: 100%;
+}
+.collage-item {
+	position: relative;
+	overflow: hidden;
+	cursor: pointer;
+	aspect-ratio: 1;
+	transition: transform 0.2s ease;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	width: 100%;
+}
+.collage-item:hover {
+	transform: scale(1.02);
+}
+.collage-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.collage-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100dvh;
+	background-color: rgba(0, 0, 0, 0);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: all 0.3s ease;
+	z-index: 9999;
+}
+.collage-overlay.active {
+	background-color: rgba(0, 0, 0, 0.9);
+	opacity: 1;
+	pointer-events: all;
+}
+.collage-overlay img {
+	max-width: 90%;
+	max-height: 90vh;
+	object-fit: contain;
+	transform: scale(0.8);
+	transition: transform 0.3s ease;
+}
+.collage-overlay.active img {
+	transform: scale(1);
+}
+@media (max-width: 768px) {
+	.collage-item {
+		cursor: default;
+	}
+	.collage-item:hover {
+		transform: none;
+	}
+}
+
+/* --- CV timeline (ported from cv.astro scoped styles) --- */
+.cv-item-child {
+	opacity: var(--item-opacity);
+	transition: opacity 300ms ease;
+}
+.cv-item:hover .cv-item-child {
+	opacity: 1;
+}

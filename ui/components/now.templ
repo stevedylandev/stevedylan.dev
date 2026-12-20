@@ -1,0 +1,82 @@
+package components
+
+import (
+	"regexp"
+	"strings"
+
+	"go.stevedylan.dev/internal/clients"
+	"go.stevedylan.dev/internal/render"
+)
+
+var nowRenderer = render.NewPlain()
+
+var lazyImgRe = regexp.MustCompile(`<img\s([^>]*?)>`)
+
+// enhanceImgs adds loading=lazy, decoding=async and width=800 to imgs
+// that lack them.
+func enhanceImgs(html string) string {
+	return lazyImgRe.ReplaceAllStringFunc(html, func(m string) string {
+		attrs := lazyImgRe.FindStringSubmatch(m)[1]
+		extra := ""
+		if !strings.Contains(attrs, "loading=") {
+			extra += ` loading="lazy"`
+		}
+		if !strings.Contains(attrs, "decoding=") {
+			extra += ` decoding="async"`
+		}
+		if !strings.Contains(attrs, "width=") {
+			extra += ` width="800"`
+		}
+		return `<img ` + attrs + extra + ` style="height:auto">`
+	})
+}
+
+func renderNowContent(content string) string {
+	var sb strings.Builder
+	if err := nowRenderer.MarkdownTo(&sb, []byte(content)); err != nil {
+		return ""
+	}
+	html := strings.TrimSpace(sb.String())
+	if html == "" {
+		return ""
+	}
+	return enhanceImgs(html)
+}
+
+func nowDate(publishedDate *string) string {
+	if publishedDate == nil || *publishedDate == "" {
+		return ""
+	}
+	if t, err := parseAnyTime(*publishedDate); err == nil {
+		return t.UTC().Format("1/2/2006")
+	}
+	return *publishedDate
+}
+
+templ NowUpdates(posts []clients.NowPost, loadErr bool) {
+	if loadErr {
+		<p>Error loading recent updates.</p>
+	}
+	if !loadErr && len(posts) == 0 {
+		<p>No recent updates found.</p>
+	}
+	if !loadErr && len(posts) > 0 {
+		<div class="space-y-4">
+			for _, post := range posts {
+				<article class="border-b pb-6 mb-6 last:border-b-0">
+					if post.Title != nil && *post.Title != "" {
+						<a href={ "/now/" + post.Slug } class="block hover:opacity-80 transition-opacity">
+							<h3 class="text-lg font-semibold mb-3">{ *post.Title }</h3>
+						</a>
+					}
+					<div class="prose prose-invert max-w-none mb-3">
+						@templ.Raw(renderNowContent(post.Content))
+					</div>
+					<div class="flex items-center gap-2 text-sm text-zinc-300">
+						<time>{ nowDate(post.PublishedDate) }</time>
+					</div>
+				</article>
+			}
+		</div>
+	}
+}
