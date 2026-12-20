@@ -9,7 +9,7 @@ My personal website and digital garden for all my writing and interests. A Go re
 ### Structure
 
 ```
-go.stevedylan.dev/
+stevedylan.dev/
 ├── assets/             # go:embed of the whole static tree (fonts, icons, images, JS, CSS)
 │   └── static/
 │       ├── blog-images/
