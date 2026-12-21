@@ -21,17 +21,15 @@ Feel free to [reach out](mailto:contact@stevedylan.dev)!
 
 ## About this Site
 
-This website was built with [Astro](https://astro.build), and started out with the [Astro Cactus theme](https://astro.build/themes/details/astro-cactus/), but has significantly diverged as the years have gone by. Astro is an incredible framework for building personal sites/blogs and I would highly recommend it to anyone looking for a solution that needs just a bit more juice than your standard SSG.
-
-Evidence of this is how I have structured this site. Most of the content is prerendered (static content), but other pieces are more dynamic and are rendered on the server per request using `export const prerender = false`.
+This website began as a fork of the [Astro Cactus theme](https://astro.build/themes/details/astro-cactus/) with lots of my own customizations, but now stands as a custom Go binary that serves dynamic and static content.
 
 <diagram src="/blog-images/personal-site-structure.svg" alt="multiple services connecting to stevedylan.dev" />
 
-As illustrated above, I have multiple apps running outside my website that have public facing APIs which let me fetch content from them and display it dynamically. Each request to one of these pages makes an API call to that service first and then renders the content in the sent HTML from the server (SSR). Another option at my disposal is to prerender those pages and it will make the API request at build time, but I lose the live updates. 
+As illustrated above, I have multiple apps running outside my website that have APIs which let me fetch content from them and display it dynamically. Each request to one of these pages makes an API call to that service first and then renders the content in the sent HTML from the server (SSR). 
 
 This architecture saves me the hassle from running everything from one massive app (ie my website) and lets me break up my services into atomic pieces. If you're interested to learn more about the small apps themselves, check them out [here](https://andromeda.build).
 
-The site is hosted on Cloudflare Pages, but I sleep well at night knowing I could easily self host this or use another platform if I needed to.
+The site is hosted on my own hardware with a Cloudflare Tunnel, but I sleep well at night knowing I could easily move this to a VPS with little effort.
 
 Everything you see is also MIT opened sourced and can be explored [here](https://github.com/stevedylandev/stevedylan.dev) or through `ssh git.stevedylan.dev -t stevedylan.dev`.
 
