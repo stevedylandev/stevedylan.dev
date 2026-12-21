@@ -199,6 +199,13 @@ func TestSSRPages(t *testing.T) {
 		t.Errorf("blogroll not sorted by title")
 	}
 
+	// Now updates ordering: most recent post first.
+	rec = httptest.NewRecorder()
+	srv.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/now", nil))
+	if i, j := strings.Index(rec.Body.String(), "First update"), strings.Index(rec.Body.String(), "Just a note"); i > j || i < 0 {
+		t.Errorf("now updates not sorted most recent first")
+	}
+
 	// Now updates: lazy img attributes injected.
 	rec = httptest.NewRecorder()
 	srv.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/now", nil))

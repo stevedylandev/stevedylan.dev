@@ -33,7 +33,7 @@ func (c *Clients) NowPosts(ctx context.Context) ([]NowPost, error) {
 		return nil, err
 	}
 	sort.SliceStable(data.Posts, func(i, j int) bool {
-		return nowPostTime(data.Posts[j]).After(nowPostTime(data.Posts[i]))
+		return nowPostTime(data.Posts[i]).After(nowPostTime(data.Posts[j]))
 	})
 	return data.Posts, nil
 }
