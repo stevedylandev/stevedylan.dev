@@ -29,7 +29,7 @@ func (c *Clients) NowPosts(ctx context.Context) ([]NowPost, error) {
 	var data struct {
 		Posts []NowPost `json:"posts"`
 	}
-	if err := c.getJSON(ctx, c.cfg.Posts+"/api/posts", "", &data); err != nil {
+	if err := c.getJSON(ctx, c.cfg.Posts+"/api/posts?limit=15", "", &data); err != nil {
 		return nil, err
 	}
 	sort.SliceStable(data.Posts, func(i, j int) bool {
