@@ -3,7 +3,7 @@ title: /about
 ---
 
 
-My name is Steve and I'm a DX Engineer with a passion for developer tooling that advances an open web. I'm currently working at [Stablecore](https://stablecore.com) as a senior solutions engineer. I'm also working on a host of other [projects](/projects), the latest being [Andromeda](https://andromeda.build). Check out what else I've been up to recently at my [now page](/now)!
+My name is Steve and I'm an engineer with a passion for software that advances an open web and enables freedom. I'm currently working at [Stablecore](https://stablecore.com) as a senior solutions engineer. I'm also working on a host of other [projects](/projects), the latest being [Gargantua](https://gargantua.page). Check out what else I've been up to recently at my [now page](/now)!
 
 <div class="flex justify-center not-prose">
   <img src="/img/pfp.png" alt="Profile picture of Steve Simkins" loading="eager" class="animate-fade-in"/>
@@ -12,7 +12,7 @@ My name is Steve and I'm a DX Engineer with a passion for developer tooling that
 Here's some more info about me:
 
 - Currently at the foot of a mountain in Chattanooga TN.
-- Married with two boys; they mean the world to me.
+- Married to the love of my life and we have two boys; they mean the world to me.
 - I love spending time building side projects, but I also have a plethora of random hobbies. Some of which include birdwatching, collecting vinyls/cassettes, trying Chinese loose leaf tea, or doing amateur astronomy.
 - I've worn many hats over the past decade, including archery technician, bank support specialist, and engineer.
 - I have a killer waffle recipe handed down through my family. If you're lucky, maybe one day you'll get to try it.
